@@ -29,18 +29,23 @@
 	"AutoloadNamespaces": {
 		"MediaWiki\\Extension\\StopForumSpam\\": "includes/"
 	},
+	"ServiceWiringFiles": [
+		"includes/ServiceWiring.php"
+	],
 	"HookHandlers": {
 		"abusefilter": {
 			"class": "MediaWiki\\Extension\\StopForumSpam\\AbuseFilterHookHandler",
 			"services": [
-				"MainConfig"
+				"MainConfig",
+				"StopForumSpam.DenyListManager"
 			]
 		},
 		"hooks": {
 			"class": "MediaWiki\\Extension\\StopForumSpam\\Hooks",
 			"services": [
 				"AutoblockExemptionList",
-				"MainConfig"
+				"MainConfig",
+				"StopForumSpam.DenyListManager"
 			]
 		}
 	},

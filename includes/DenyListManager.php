@@ -22,8 +22,6 @@ namespace MediaWiki\Extension\StopForumSpam;
 
 use DomainException;
 use MediaWiki\Http\HttpRequestFactory;
-use MediaWiki\Logger\LoggerFactory;
-use MediaWiki\MediaWikiServices;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use RuntimeException;
@@ -46,9 +44,6 @@ class DenyListManager {
 	/** @var IPSet|null */
 	private $denyListIPSet;
 
-	/** @var self */
-	private static $instance = null;
-
 	public function __construct(
 		private readonly HttpRequestFactory $http,
 		private readonly BagOStuff $srvCache,
@@ -56,25 +51,6 @@ class DenyListManager {
 		?LoggerInterface $logger,
 	) {
 		$this->logger = $logger ?: new NullLogger();
-	}
-
-	/**
-	 * @todo use MediaWikiServices
-	 * @return DenyListManager
-	 */
-	public static function singleton() {
-		if ( self::$instance == null ) {
-			$services = MediaWikiServices::getInstance();
-
-			$srvCache = $services->getLocalServerObjectCache();
-			$wanCache = $services->getMainWANObjectCache();
-			$http = $services->getHttpRequestFactory();
-			$logger = LoggerFactory::getInstance( 'DenyList' );
-
-			self::$instance = new self( $http, $srvCache, $wanCache, $logger );
-		}
-
-		return self::$instance;
 	}
 
 	/**

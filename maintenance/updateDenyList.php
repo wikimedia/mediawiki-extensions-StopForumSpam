@@ -20,7 +20,6 @@
 
 namespace MediaWiki\Extension\StopForumSpam\Maintenance;
 
-use MediaWiki\Extension\StopForumSpam\DenyListManager;
 use MediaWiki\Maintenance\Maintenance;
 use Wikimedia\IPUtils;
 
@@ -63,9 +62,12 @@ class UpdateDenyList extends Maintenance {
 			$this->fatalError( '$wgSFSIPListLocation has not been configured.' );
 		}
 
+		$denyListManager = $this->getServiceContainer()
+			->getService( 'StopForumSpam.DenyListManager' );
+
 		if ( $this->hasOption( 'show' ) ) {
 			$this->output( "List of SFS IPs...\n\n" );
-			$ipAddresses = DenyListManager::singleton()->getCachedIpDenyList();
+			$ipAddresses = $denyListManager->getCachedIpDenyList();
 			$this->output(
 				is_array( $ipAddresses )
 				? implode( "\n", $ipAddresses ) . "\n"
@@ -77,7 +79,7 @@ class UpdateDenyList extends Maintenance {
 		if ( $this->hasOption( 'purge' ) ) {
 			$this->output( "Purge list of SFS IPs from cache...\n" );
 			$this->output(
-				DenyListManager::singleton()->purgeCachedIpDenyList() === true ?
+				$denyListManager->purgeCachedIpDenyList() === true ?
 				"Purge successful\n" : "Purge failed.\n"
 			);
 			return;
@@ -87,7 +89,7 @@ class UpdateDenyList extends Maintenance {
 			$ipAddress = IPUtils::sanitizeIP( $this->getOption( 'check-ip' ) );
 			if ( $ipAddress !== null ) {
 				$this->output( "Checking cache for IP '{$ipAddress}'...\n\n" );
-				$result = DenyListManager::singleton()->isIpDenyListed( $ipAddress );
+				$result = $denyListManager->isIpDenyListed( $ipAddress );
 				$outputMsg = $result == true ? "Found!" : "NOT Found!";
 				$this->output( "{$outputMsg}\n\n" );
 			} else {
@@ -100,7 +102,7 @@ class UpdateDenyList extends Maintenance {
 		$before = microtime( true );
 
 		// Where the magic happens!
-		$results = DenyListManager::singleton()->getIpDenyList( 'recache' );
+		$results = $denyListManager->getIpDenyList( 'recache' );
 		if ( $results ) {
 			$diff = microtime( true ) - $before;
 

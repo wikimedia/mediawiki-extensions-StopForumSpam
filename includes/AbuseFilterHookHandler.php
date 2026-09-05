@@ -34,7 +34,10 @@ class AbuseFilterHookHandler implements
 	AbuseFilterGenerateUserVarsHook
 {
 
-	public function __construct( private readonly Config $config ) {
+	public function __construct(
+		private readonly Config $config,
+		private readonly DenyListManager $denyListManager,
+	) {
 	}
 
 	/**
@@ -54,7 +57,7 @@ class AbuseFilterHookHandler implements
 			if ( $ip === false ) {
 				$result = false;
 			} else {
-				$result = DenyListManager::singleton()->isIpDenyListed( $ip );
+				$result = $this->denyListManager->isIpDenyListed( $ip );
 			}
 
 			return false;

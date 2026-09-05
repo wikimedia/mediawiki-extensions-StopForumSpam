@@ -42,7 +42,8 @@ class Benchmark extends Benchmarker {
 	}
 
 	public function execute() {
-		$manager = DenyListManager::singleton();
+		$manager = $this->getServiceContainer()
+			->getService( 'StopForumSpam.DenyListManager' );
 		$benches = [
 			// Fresh IPSet, loading from the internet
 			[

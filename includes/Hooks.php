@@ -39,6 +39,7 @@ class Hooks implements
 	public function __construct(
 		private readonly AutoblockExemptionList $autoblockExemptionList,
 		private readonly Config $config,
+		private readonly DenyListManager $denyListManager,
 	) {
 	}
 
@@ -103,14 +104,13 @@ class Hooks implements
 			$exemptReasons[] = "{clientip} is in autoblock exemption list, exempting from SFS blocks";
 		}
 
-		$denyListManager = DenyListManager::singleton();
 		if ( !$this->config->get( 'SFSReportOnly' ) ) {
 			// enforce mode + ip not deny-listed = allow action
-			if ( !$denyListManager->isIpDenyListed( $ip ) || count( $exemptReasons ) > 0 ) {
+			if ( !$this->denyListManager->isIpDenyListed( $ip ) || count( $exemptReasons ) > 0 ) {
 				return true;
 			}
 		} elseif (
-			$denyListManager->isIpDenyListed( $ip ) &&
+			$this->denyListManager->isIpDenyListed( $ip ) &&
 			count( $exemptReasons ) > 0
 		) {
 			// report-only mode + ip deny-listed = allow action and log
@@ -128,7 +128,7 @@ class Hooks implements
 
 			return true;
 
-		} elseif ( !$denyListManager->isIpDenyListed( $ip ) ) {
+		} elseif ( !$this->denyListManager->isIpDenyListed( $ip ) ) {
 			// report-only mode + ip NOT deny-listed
 			return true;
 		}
@@ -170,8 +170,7 @@ class Hooks implements
 			return true;
 		}
 
-		$denyListManager = DenyListManager::singleton();
-		if ( IPUtils::isIPAddress( $ip ) && $denyListManager->isIpDenyListed( $ip ) ) {
+		if ( IPUtils::isIPAddress( $ip ) && $this->denyListManager->isIpDenyListed( $ip ) ) {
 			$msg[] = Html::rawElement(
 				'span',
 				[ 'class' => 'mw-stopforumspam-denylisted' ],
