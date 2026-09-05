@@ -20,12 +20,12 @@
 
 namespace MediaWiki\Extension\StopForumSpam;
 
+use MediaWiki\Block\AutoblockExemptionList;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Hook\OtherBlockLogLinkHook;
 use MediaWiki\Html\Html;
 use MediaWiki\Logger\LoggerFactory;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Permissions\Hook\GetUserPermissionsErrorsExpensiveHook;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
@@ -36,7 +36,10 @@ class Hooks implements
 	OtherBlockLogLinkHook
 {
 
-	public function __construct( private readonly Config $config ) {
+	public function __construct(
+		private readonly AutoblockExemptionList $autoblockExemptionList,
+		private readonly Config $config,
+	) {
 	}
 
 	/**
@@ -96,7 +99,7 @@ class Hooks implements
 		}
 
 		// allow if user is exempted from autoblocks (borrowed from TorBlock)
-		if ( MediaWikiServices::getInstance()->getAutoblockExemptionList()->isExempt( $ip ) ) {
+		if ( $this->autoblockExemptionList->isExempt( $ip ) ) {
 			$exemptReasons[] = "{clientip} is in autoblock exemption list, exempting from SFS blocks";
 		}
 

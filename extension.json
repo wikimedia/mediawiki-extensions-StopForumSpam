@@ -39,6 +39,7 @@
 		"hooks": {
 			"class": "MediaWiki\\Extension\\StopForumSpam\\Hooks",
 			"services": [
+				"AutoblockExemptionList",
 				"MainConfig"
 			]
 		}
