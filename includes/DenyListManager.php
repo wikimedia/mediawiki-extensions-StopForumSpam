@@ -80,11 +80,11 @@ class DenyListManager {
 	/**
 	 * Check whether the IP address is deny-listed
 	 *
-	 * @param string $ip An IP address
+	 * @param string|false $ip An IP address
 	 * @return bool
 	 */
 	public function isIpDenyListed( $ip ) {
-		if ( IPUtils::isIPAddress( $ip ) === null ) {
+		if ( $ip === false || !IPUtils::isIPAddress( $ip ) ) {
 			return false;
 		}
 
