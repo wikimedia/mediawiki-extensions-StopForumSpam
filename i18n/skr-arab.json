@@ -1,0 +1,13 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"abusefilter-edit-builder-vars-sfs-blocked": "کیا IP پتہ stopforumspam.com لسٹ ورت کے بند ہے ($1)",
+	"action-sfsblock-bypass": "StopForumSpam توسیع دیاں ݙتیاں IP پابندیاں نظر انداز کرو",
+	"right-sfsblock-bypass": "StopForumSpam ایکسٹینشن دیاں IP پابندیاں توں بچ کے لنگھو",
+	"stopforumspam-blocked": "تہاݙے IP پتے ($1) توں ترمیم محدود کر ݙتی ڳئی ہے کیوں جو اینکوں حال ای وچ ویب سائٹاں تے سپام کرݨ کیتے ورتیا ڳیا ہے۔",
+	"stopforumspam-desc": "stopforumspam.com نال انضمام",
+	"stopforumspam-is-blocked": "IP پتہ $1 سپام کرݨ پاروں محدود کر ݙتا ڳیا ہے۔ مزید معلومات کیتے، تساں ہیٹھاں ݙتے <strong>بیرونی</strong> لنک تے کلک کر سڳدے او: <strong>[https://stopforumspam.com/ipcheck/$1 $1]</strong>۔ ایویں کرݨ نال، تساں {{SITENAME}} چھوڑ کے stopforumspam.com تے ویسو، جیڑھا تہاݙی ڈیوائس توں ڈیٹا گھن سڳدے۔ مہربانی کر کے انہاں دی [https://www.stopforumspam.com/privacy پرائیویسی پالیسی]، [https://www.stopforumspam.com/gdpr GDPR نوٹس]، تے [https://www.stopforumspam.com/legal ورتݨ دیاں شرطاں] ݙیکھو۔"
+}
